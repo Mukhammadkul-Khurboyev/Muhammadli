@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .loyiha-ekran {
+            position: relative;
+            width: 100%;
+            height: 55vh;
+            background-image: url('./images/location.webp');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .loyiha-foni {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(30, 80, 70, 0.7);
+        }
+
+        .loyiha-matni {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #e0f2f1;
+            padding-top: 3vh;
+        }
+
+        .tepa-nishon {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #ffd9a6;
+            margin-bottom: 20px;
+        }
+
+        .nishon-ikona {
+            margin-right: 10px;
+            font-size: 10px;
+        }
+
+        .katta-sarlavha {
+            font-size: 56px;
+            color: #ffd9a6;
+            margin-bottom: 30px;
+            text-transform: capitalize;
+        }
+
+        .kichik-tavsif {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            line-height: 1.5;
+        }
+
+        .baho-blok {
+            display: inline-block;
+        }
+
+        .yulduzlar-qatori {
+            font-size: 32px;
+            color: #ffd9a6;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .baho-ikona.ustiga-keldi,
+        .baho-ikona.tanlandi {
+            font-weight: 900;
+        }
+
+        .baho-statistik {
+            font-size: 16px;
+            color: #ffffff;
+        }
+
+        .kichik-yulduzcha {
+            font-size: 18px;
+            color: #ffd9a6;
+            margin-right: 5px;
+        }
+
+        .ot {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .tulpor {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            overflow-x: auto;
+        }
+
+        .moshina {
+            padding: 12px 25px;
+            border: 1px solid #d1d1d1;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            color: #444;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            transition: 0.3s ease;
+        }
+
+        .moshina.active {
+            background-color: #1f47a1;
+            color: #fff;
+            border-color: #1f47a1;
+        }
+
+        .burgut {
+            display: none;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            animation: paydoBol 0.5s ease;
+        }
+
+        .burgut.active {
+            display: grid;
+        }
+
+        @keyframes paydoBol {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .maymun {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .quyon h2 {
+            display: flex;
+            justify-content: space-between;
+            color: #1f47a1;
+            border-bottom: 2px solid #c4a14d;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 26px;
+        }
+
+        .fil {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .fil tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .fil td {
+            padding: 15px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .fil td:last-child {
+            text-align: right;
+            font-weight: 700;
+            color: #1f47a1;
+        }
+
+
+        @media (max-width: 375px) {
+            .ot {
+                padding: 10px;
+            }
+
+            .moshina {
+                padding: 10px 15px;
+                font-size: 11px;
+            }
+
+            .quyon h2 {
+                font-size: 18px;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .loyiha-ekran {
+                height: 84vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .burgut {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .quyon h2 {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 1440px) {
+            
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero-slider">
+        <div class="slide active">
+            <div class="slide-content">
+                <h1>Sumalak sayli</h1>
+                <p>Sharq Bahori — eng yirik turar joy massivi</p>
+                <a href="#projects" class="btn-gold">Bayram dasturi</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <h1>Yangi Toshkent</h1>
+                <p>Milliy qadriyatlar va zamonaviy arxitektura</p>
+                <a href="#projects" class="btn-gold">Loyihalar bilan tanishish</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="ot">
+        <div class="tulpor">
+            <button class="moshina active" onclick="almashtir(event, 'plan1')">Xonadon (1+1)</button>
+            <button class="moshina" onclick="almashtir(event, 'plan2')">Xonadon (2+1)</button>
+            <button class="moshina" onclick="almashtir(event, 'plan3')">Xonadon (3+1)</button>
+        </div>
+
+        <div id="plan1" class="burgut active">
+            <img src="./images/type-1-11.png" class="maymun">
+            <div class="quyon">
+                <h2><span>Xonadon (1+1)</span> <span>57,94 m²</span></h2>
+                <table class="fil">
+                    <tr>
+                        <td>Koridor</td>
+                        <td>9,36 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Mehmonxona+Oshxona</td>
+                        <td>25,09 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Yotoqxona</td>
+                        <td>19,87 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Hammom</td>
+                        <td>3,62 m²</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div id="plan2" class="burgut">
+            <img src="./images/type-1-21.png" class="maymun">
+            <div class="quyon">
+                <h2><span>Xonadon (2+1)</span> <span>81,77 m²</span></h2>
+                <table class="fil">
+                    <tr>
+                        <td>Koridor</td>
+                        <td>14,97 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Mehmonxona+Oshxona</td>
+                        <td>31,02 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Yotoqxona</td>
+                        <td>17,06 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Yotoqxona</td>
+                        <td>12,75 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Hammom</td>
+                        <td>3,77 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Hammom</td>
+                        <td>2,20 m²</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div id="plan3" class="burgut">
+            <img src="./images/type-2-31.png" class="maymun">
+            <div class="quyon">
+                <h2><span>Xonadon (3+1)</span> <span>136,92 m²</span></h2>
+                <table class="fil">
+                    <tr>
+                        <td>Koridor</td>
+                        <td>20,51 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Mehmonxona</td>
+                        <td>33,98 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Oshxona</td>
+                        <td>18,62 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Yotoqxona</td>
+                        <td>17,06 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Yotoqxona</td>
+                        <td>19,43 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Yotoqxona</td>
+                        <td>19,07 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Hammom</td>
+                        <td>4,23 m²</td>
+                    </tr>
+                    <tr>
+                        <td>Hammom</td>
+                        <td>4,02 m²</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="loyiha-ekran">
+        <div class="loyiha-foni"></div>
+
+        <div class="loyiha-matni">
+            <div class="tepa-nishon">
+                <i class="fas fa-dot-circle nishon-ikona"></i>
+                Qulay shartlarda xarid qiling
+            </div>
+            <h1 class="katta-sarlavha">Bahori - Aqlli xonadonlar</h1>
+            <p class="kichik-tavsif">Kelajakka investitsiyani hozirdan eng foydali shartlarda amalga oshiring.</p>
+
+            <div class="baho-blok">
+                <div class="yulduzlar-qatori">
+                    <i class="far fa-star baho-ikona" data-value="1"></i>
+                    <i class="far fa-star baho-ikona" data-value="2"></i>
+                    <i class="far fa-star baho-ikona" data-value="3"></i>
+                    <i class="far fa-star baho-ikona" data-value="4"></i>
+                    <i class="far fa-star baho-ikona" data-value="5"></i>
+                </div>
+                <div class="baho-statistik">
+                    <i class="fas fa-star kichik-yulduzcha"></i>
+                    <span id="rating-value">1.0</span> / 5 &bull; <span id="rating-count">1</span> ta baho
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="./main.js"></script>
+</body>
+
+</html>
